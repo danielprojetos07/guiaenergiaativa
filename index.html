@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1441021830861972');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1441021830861972&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <!-- BARRA DE OFERTA POR TEMPO LIMITADO COM ANIMAÇÃO -->
+<style>
+  .offer-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ff0000; /* verde escuro */
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 9999;
+    transform: translateY(0);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .offer-bar.hide {
+    transform: translateY(-100%);
+  }
+
+  body {
+    padding-top: 44px;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const bar = document.createElement("div");
+    bar.className = "offer-bar";
+
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    });
+
+    bar.innerHTML = `🔥 Oferta por tempo limitado — <strong>${formattedDate}</strong>`;
+    document.body.prepend(bar);
+
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener("scroll", function () {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > lastScrollY && currentScrollY > 80) {
+        bar.classList.add("hide"); // descendo
+      } else {
+        bar.classList.remove("hide"); // subindo
+      }
+
+      lastScrollY = currentScrollY;
+    });
+  });
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia Ativa | Guia Prático para Pais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(168, 85, 247, 0.2);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Sombra personalizada avermelhada */
+        .shadow-red-light {
+            shadow-color: rgba(239, 68, 68, 0.1);
+            box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.1), 0 4px 6px -2px rgba(239, 68, 68, 0.05);
+        }
+
+        /* Animação de Pulsar Personalizada */
+        @keyframes custom-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+        .animate-pulse-custom {
+            animation: custom-pulse 2s infinite;
+        }
+
+        /* Animação de Scroll Infinito Ajustada para 5 itens + clones */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-350px * 5 - 2rem * 5)); }
+        }
+        .testimonial-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .testimonial-track:hover {
+            animation-play-state: paused;
+        }
+        .testimonial-card {
+            width: 350px;
+            flex-shrink: 0;
+        }
+
+        /* Notificação Push - AJUSTADA PARA O TOPO DIREITO */
+        #sales-notification {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateX(150%);
+        }
+        #sales-notification.show {
+            transform: translateX(0);
+        }
+
+        /* Animação de Borda Infinita para os Cards */
+        .animated-border-card {
+            position: relative;
+            background: white;
+            border-radius: 1.5rem;
+            z-index: 1;
+            overflow: hidden;
+            padding: 2px; /* Espessura da borda */
+        }
+
+        .animated-border-card::before {
+            content: '';
+            position: absolute;
+            z-index: -2;
+            left: -50%;
+            top: -50%;
+            width: 200%;
+            height: 200%;
+            background-repeat: no-repeat;
+            background-size: 50% 50%, 50% 50%;
+            background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+            background-image: linear-gradient(#6366f1, #6366f1), linear-gradient(#a855f7, #a855f7);
+            animation: rotate-border 4s linear infinite;
+        }
+
+        .animated-border-card::after {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            left: 3px;
+            top: 3px;
+            width: calc(100% - 6px);
+            height: calc(100% - 6px);
+            background: white;
+            border-radius: 1.4rem;
+        }
+
+        @keyframes rotate-border {
+            100% {
+                transform: rotate(1turn);
+            }
+        }
+
+        /* Accordion Style for FAQ */
+        .faq-item input:checked ~ .faq-content {
+            max-height: 500px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            opacity: 1;
+        }
+        .faq-item input:checked ~ label svg {
+            transform: rotate(180deg);
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+    <!-- Notificação de Venda Recente (Superior Direita) -->
+    <div id="sales-notification" class="fixed top-4 right-4 z-[9999] bg-white border border-gray-100 shadow-2xl rounded-2xl p-4 flex items-center gap-4 max-w-sm">
+        <div id="buyer-initials" class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-white uppercase text-lg shrink-0">
+            AS
+        </div>
+        <div class="flex-1">
+            <p class="text-sm font-bold text-gray-900 leading-tight">
+                <span id="buyer-name">Ana Silva</span> acabou de comprar!
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+                <span id="buyer-location">São Paulo, SP</span> • há 1 min
+            </p>
+        </div>
+        <button onclick="hideNotification()" class="text-gray-300 hover:text-gray-500 ml-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+    </div>
+
+    <!-- Header / Hero Section -->
+    <header class="relative pt-16 pb-24 px-4 overflow-hidden">
+        <div class="blob -top-20 -left-20"></div>
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+            <span class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wide text-indigo-600 uppercase bg-indigo-100 rounded-full">
+                Método Energia Ativa
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 mb-6 text-center">
+                Transforme a agitação do seu filho em <span class="text-indigo-600">foco e produtividade.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto text-center">
+                Um guia prático com atividades assertivas para crianças queimarem o excesso de energia enquanto desenvolvem habilidades motoras e cognitivas.
+            </p>
+            <div class="flex justify-center mb-10">
+    <img 
+        src="<a href="<a href="https://ibb.co/M5CS0Z6q"><img src="https://i.ibb.co/QjKQwpds/Chat-GPT-Image-7-de-mar-de-2026-18-48-40.png"
+        alt="Método Energia Ativa"
+        class="max-w-md w-full rounded-2xl shadow-xl hover:scale-105 transition-transform duration-300"
+    >
+</div>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#checkout" class="px-8 py-4 bg-[#11d40b] text-white font-bold rounded-xl shadow-lg hover:bg-[#11d40b] transition-all transform animate-pulse-custom">
+                    Quero quero o melhor para o meu filho
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problema & Dor -->
+    <section class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8" data-aos="fade-up">Você sente que as 24h do dia não são suficientes para a energia deles?</h2>
+            
+            <div class="mb-12" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Crianças com muita energia não são um "problema", elas são motores potentes que só precisam da direção certa — sem as atividades corretas, essa energia vira birra, bagunça excessiva e estresse para toda a família.
+                </p>
+            </div>
+
+            <!-- Cards de Dores -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-red-50/50 border border-red-100 p-6 rounded-2xl shadow-red-light flex flex-col items-center text-center hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 bg-red-100 text-2xl flex items-center justify-center rounded-full mb-4">📱</div>
+                    <p class="text-gray-700 font-medium">O uso excessivo de telas apenas para ter um minuto de paz.</p>
+                </div>
+                
+                <div class="bg-red-50/50 border border-red-100 p-6 rounded-2xl shadow-red-light flex flex-col items-center text-center hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 bg-red-100 text-2xl flex items-center justify-center rounded-full mb-4">🥱</div>
+                    <p class="text-gray-700 font-medium">Noites mal dormidas porque a criança não gastou energia suficiente.</p>
+                </div>
+                
+                <div class="bg-red-50/50 border border-red-100 p-6 rounded-2xl shadow-red-light flex flex-col items-center text-center hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 bg-red-100 text-2xl flex items-center justify-center rounded-full mb-4">🗣️</div>
+                    <p class="text-gray-700 font-medium">Gritos, punições e um ambiente familiar em constante tensão.</p>
+                </div>
+                
+                <div class="bg-red-50/50 border border-red-100 p-6 rounded-2xl shadow-red-light flex flex-col items-center text-center hover:scale-105 transition-transform lg:col-start-1 lg:ml-auto lg:w-full lg:max-w-xs">
+                    <div class="w-12 h-12 bg-red-100 text-2xl flex items-center justify-center rounded-full mb-4">🧠</div>
+                    <p class="text-gray-700 font-medium">A sensação de esgotamento mental e culpa ao fim do dia.</p>
+                </div>
+
+                <div class="bg-red-50/50 border border-red-100 p-6 rounded-2xl shadow-red-light flex flex-col items-center text-center hover:scale-105 transition-transform lg:col-start-3 lg:mr-auto lg:w-full lg:max-w-xs">
+                    <div class="w-12 h-12 bg-red-100 text-2xl flex items-center justify-center rounded-full mb-4">💥</div>
+                    <p class="text-gray-700 font-medium">Brincadeiras destrutivas que acabam em bagunça ou acidentes.</p>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 p-10 rounded-3xl border border-indigo-100 inline-block w-full max-w-3xl" data-aos="zoom-in">
+                <h3 class="text-xl font-bold mb-4 text-indigo-900">O que seu filho precisa é de Direcionamento.</h3>
+                
+                <!-- Imagem -->
+                <div class="my-8 flex justify-center" id="img-container">
+                    <div class="w-full max-w-md h-64 bg-gray-200 rounded-2xl overflow-hidden flex items-center justify-center relative shadow-inner">
+                        <img src="https://i.postimg.cc/28fD7qrN/download-(1).png" class="w-full h-full object-cover" alt="Mãe feliz ensinando filho" onerror="this.src='https://via.placeholder.com/600x400?text=Energia+Ativa'">
+                    </div>
+                </div>
+                
+                <p class="text-indigo-800/80 max-w-lg mx-auto leading-relaxed">
+                    Nosso material foca em exercícios que trabalham o corpo e a mente simultaneamente, garantindo uma rotina mais leve para você e seu pequeno.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-12">
+                <a href="#checkout" class="px-12 py-5 bg-[#11d40b] text-white font-bold rounded-2xl shadow-lg hover:bg-indigo-700 transition-all transform animate-pulse-custom">
+                    Quero direcionar melhor meu filho
+                </a>
+            </div>
+    </section>
+
+    <!-- O Produto -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4 text-gray-900" data-aos="fade-up">O que você vai encontrar no Guia Energia Ativa?</h2>
+            <p class="text-gray-500 mb-12 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="100">Tudo o que você precisa para direcionar o potencial do seu filho de forma inteligente.</p>
+            
+            <div class="grid sm:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow" data-aos="fade-right">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🎯</span>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Atividades de Foco</h4>
+                    <p class="text-gray-600 leading-relaxed">Exercícios que exigem coordenação e paciência, acalmando o sistema nervoso de forma natural.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow" data-aos="fade-left">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🔥</span>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Queima de Energia Alta</h4>
+                    <p class="text-gray-600 leading-relaxed">Brincadeiras dinâmicas projetadas para liberar o excesso de energia física rapidamente.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow" data-aos="fade-right" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🏠</span>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Espaços Reduzidos</h4>
+                    <p class="text-gray-600 leading-relaxed">Não precisa de quintal. Criamos opções perfeitas para apartamentos e salas pequenas.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow" data-aos="fade-left" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🧠</span>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Desenvolvimento Cognitivo</h4>
+                    <p class="text-gray-600 leading-relaxed">Cada movimento tem um propósito pedagógico que estimula o raciocínio e a atenção.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sessão de Depoimentos com Scroll Infinito -->
+    <section class="py-20 bg-white overflow-hidden">
+        <div class="max-w-full px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4 text-gray-900" data-aos="fade-up">PAIS QUE TROCARAM O CAOS PELA <span class="text-indigo-600">HARMONIA</span></h2>
+            <p class="text-gray-500 mb-12 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="100">Veja como famílias comuns estão colhendo os resultados de um direcionamento correto.</p>
+
+            <div class="relative w-full overflow-hidden py-10">
+                <div class="testimonial-track gap-8" id="track">
+                    <!-- Depoimento 1 -->
+                    <div class="testimonial-card bg-indigo-50 p-8 rounded-2xl border border-indigo-100 shadow-sm text-left">
+                        <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic mb-6">"Minha filha não conseguia se concentrar em nada. Com o guia, descobri atividades simples que 'desligam' a agitação dela."</p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-white uppercase text-xs">MC</div>
+                            <div><p class="text-sm font-bold text-gray-900">Mariana Costa</p></div>
+                        </div>
+                    </div>
+                    <!-- Depoimento 2 -->
+                    <div class="testimonial-card bg-indigo-50 p-8 rounded-2xl border border-indigo-100 shadow-sm text-left">
+                        <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic mb-6">"Morar em apartamento com um menino agitado era desesperador. O Guia Energia Ativa foi a minha salvação."</p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-white uppercase text-lg shrink-0">RS</div>
+                            <div><p class="text-sm font-bold text-gray-900">Ricardo Silva</p></div>
+                        </div>
+                    </div>
+                    <!-- Depoimento 3 -->
+                    <div class="testimonial-card bg-indigo-50 p-8 rounded-2xl border border-indigo-100 shadow-sm text-left">
+                        <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic mb-6">"Impressionante como exercícios de 10 minutos mudaram o comportamento do meu filho. Ele agora dorme muito melhor."</p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-white uppercase text-xs">LA</div>
+                            <div><p class="text-sm font-bold text-gray-900">Luciana Alencar</p></div>
+                        </div>
+                    </div>
+                    <!-- Depoimento 4 -->
+                    <div class="testimonial-card bg-indigo-50 p-8 rounded-2xl border border-indigo-100 shadow-sm text-left">
+                        <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic mb-6">"O material é super didático. Finalmente entendi que não era falta de disciplina, mas necessidade de movimento."</p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-white uppercase text-xs">PH</div>
+                            <div><p class="text-sm font-bold text-gray-900">Paulo Henrique</p></div>
+                        </div>
+                    </div>
+                    <!-- Depoimento 5 -->
+                    <div class="testimonial-card bg-indigo-50 p-8 rounded-2xl border border-indigo-100 shadow-sm text-left">
+                        <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic mb-6">"Eu me sentia culpada por não saber brincar com ele. O guia me deu um roteiro pronto que nos aproximou muito."</p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-white uppercase text-xs">JB</div>
+                            <div><p class="text-sm font-bold text-gray-900">Juliana Barbosa</p></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Clones para Loop Infinito Suave -->
+                    <div class="testimonial-card bg-indigo-50 p-8 rounded-2xl border border-indigo-100 shadow-sm text-left">
+                        <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic mb-6">"Minha filha não conseguia se concentrar em nada. Com o guia, descobri atividades simples que 'desligam' a agitação dela."</p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center font-bold text-white uppercase text-xs">MC</div>
+                            <div><p class="text-sm font-bold text-gray-900">Mariana Costa</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sessão de Bônus Premium -->
+    <section class="py-20 bg-indigo-900 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-indigo-300 font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+                    Decisão Inteligente
+                </span>
+                <h2 class="text-3xl md:text-5xl font-black mt-4">Torne sua experiência ainda mais completa</h2>
+                <p class="text-indigo-200 mt-6 text-lg max-w-2xl mx-auto font-medium">
+                    Ao escolher o <span class="text-white underline decoration-indigo-500 underline-offset-4 font-bold">Acesso Premium</span>, você recebe estes 4 bônus exclusivos para acelerar os resultados e facilitar a sua rotina.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Bônus 1 -->
+                <div class="animated-border-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-8 h-full flex flex-col items-center text-center relative z-10">
+                        <div class="mb-6">
+    <img 
+        src="https://i.postimg.cc/MKz6mpM1/checklist-diario.png"
+        alt="Capa do bônus"
+        class="w-60 h-auto rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+    >
+</div>
+                        <h3 class="font-bold text-xl mb-3 text-gray-900">Checklist Diário da Rotina Calmante</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Um guia simples e prático para acabar com o improviso do dia a dia, ajudar seu filho a gastar energia da forma certa e trazer mais organização, previsibilidade e calma para a rotina.</p>
+                        <div class="mt-auto pt-5 border-t border-gray-100 flex flex-col gap-1 w-full items-center">
+                            <span class="text-sm font-bold text-red-500 line-through decoration-2">Valor: R$ 29,90</span>
+                            <span class="text-lg uppercase font-black text-[#11d40b] tracking-widest mt-1">Grátis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bônus 2 -->
+                <div class="animated-border-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-8 h-full flex flex-col items-center text-center relative z-10">
+                        <div class="mb-6">
+    <img 
+        src="https://i.postimg.cc/sfYfWhXg/calendario-semanal.png"
+        alt="Capa do bônus"
+        class="w-60 h-auto rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+    >
+</div>
+                        <h3 class="font-bold text-xl mb-3 text-gray-900">Calendário Semanal de Atividades</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Um calendário visual para planejar a semana da criança com antecedência, reduzir conflitos, aumentar a cooperação e transformar a rotina em algo mais leve e previsível.</p>
+                        <div class="mt-auto pt-5 border-t border-gray-100 flex flex-col gap-1 w-full items-center">
+                            <span class="text-sm font-bold text-red-500 line-through decoration-2">Valor: R$ 27,00</span>
+                            <span class="text-lg uppercase font-black text-[#11d40b] tracking-widest mt-1">Grátis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bônus 3 -->
+<div class="animated-border-card" data-aos="fade-up" data-aos-delay="300">
+    <div class="p-8 h-full flex flex-col items-center text-center relative z-10">
+        
+        <!-- Imagem do Mockup -->
+        <div class="mb-6">
+            <img 
+                src="https://i.postimg.cc/g0YKHRyH/30-desenhos-educativos-para-colorir.png" 
+                alt="Desenhos Calmantes para Colorir"
+                class="w-60 h-auto rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+            >
+        </div>
+
+        <h3 class="font-bold text-xl mb-3 text-gray-900">
+            +De 30 Desenhos Calmantes para Colorir e Divertir
+        </h3>
+
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+            Uma coleção especial de desenhos pensados para ajudar a criança a desacelerar, melhorar o foco e liberar a agitação de forma tranquila, sem brigas ou telas.
+        </p>
+
+        <div class="mt-auto pt-5 border-t border-gray-100 flex flex-col gap-1 w-full items-center">
+            <span class="text-sm font-bold text-red-500 line-through decoration-2">
+                Valor: R$ 39,90
+            </span>
+
+            <span class="text-lg uppercase font-black text-[#11d40b] tracking-widest mt-1">
+                Grátis
+            </span>
+        </div>
+
+    </div>
+</div>
+
+                <!-- Bônus 4 -->
+                <div class="animated-border-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="p-8 h-full flex flex-col items-center text-center relative z-10">
+                        <div class="mb-6">
+    <img 
+        src="https://i.postimg.cc/Kv5Y6MSC/guia-alimentar.png"
+        alt="Capa do bônus"
+        class="w-60 h-auto rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+    >
+</div>
+                        <h3 class="font-bold text-xl mb-3 text-gray-900">Guia Alimentar para Apoiar Foco e Comportamento</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Um guia complementar com orientações simples de alimentação que ajudam a dar mais suporte ao cérebro da criança, contribuindo para energia equilibrada, foco e bem-estar no dia a dia.</p>
+                        <div class="mt-auto pt-5 border-t border-gray-100 flex flex-col gap-1 w-full items-center">
+                            <span class="text-sm font-bold text-red-500 line-through decoration-2">Valor: R$ 47,00</span>
+                            <span class="text-lg uppercase font-black text-[#11d40b] tracking-widest mt-1">Grátis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preço & Checkout -->
+    <section id="checkout" class="py-24 px-4 bg-white relative border-t border-gray-50">
+        <div class="max-w-6xl mx-auto text-center" data-aos="zoom-in-up">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-gray-900 tracking-tight leading-tight">
+                É nos pequenos passos que construímos o <span class="text-indigo-600">futuro</span> de quem mais <span class="text-indigo-600">amamos</span>. Isso não é um gasto.
+            </h2>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+                É um <span class="text-indigo-600 font-bold">investimento consciente</span> no desenvolvimento, no equilíbrio emocional e no futuro do seu filho — e você pode começar agora, de forma simples e no seu próprio ritmo.
+            </p>
+<!-- Grid para os Cards de Preço - wrapper isolado -->
+<div class="flex flex-col md:flex-row justify-center items-start gap-12 max-w-5xl mx-auto mt-10">
+
+    <!-- Card Essencial -->
+    <div class="bg-black p-[2px] rounded-3xl shadow-md max-w-[300px] w-full overflow-visible relative mx-auto transform transition-transform hover:scale-105">
+        <!-- Badge ESSENCIAL -->
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-5 py-1 rounded-full text-xs font-black tracking-[0.2em] uppercase z-20 border-2 border-white shadow-lg whitespace-nowrap">
+            ESSENCIAL
+        </div>
+
+        <div class="bg-white rounded-[1.35rem] px-6 py-8 w-full">
+            <!-- Checkpoints Essencial -->
+            <div class="plan-checkpoints flex flex-col gap-2 text-left">
+                <div class="checkpoint flex items-start gap-2">
+                    <span class="icon mt-[2px]">✔️</span>
+                    <span class="leading-snug">Acesso imediato ao Guia Energia Ativa</span>
+                </div>
+                <div class="checkpoint flex items-start gap-2">
+                    <span class="icon mt-[2px]">✔️</span>
+                    <span class="leading-snug">Conteúdo prático, rápido e funcional</span>
+                </div>
+                <div class="checkpoint flex items-start gap-2">
+                    <span class="icon mt-[2px]">✔️</span>
+                    <span class="leading-snug">Método focado em rotina, comportamento e bem-estar</span>
+                </div>
+                <div class="checkpoint flex items-start gap-2">
+                    <span class="icon mt-[2px]">✔️</span>
+                    <span class="leading-snug">Garantia incondicional de 7 dias</span>
+                </div>
+            </div>
+
+            <!-- Preço -->
+            <span class="text-red-500 line-through text-lg font-semibold">Valor Original R$ 47,00</span>
+            <div class="mt-2 mb-6 flex flex-col items-center">
+                <span class="text-sm font-bold text-gray-900 mb-1">POR APENAS R$</span>
+                <span class="text-6xl font-black text-black leading-none">10,00</span>
+            </div>
+
+            <!-- Botão flutuante Essencial -->
+<button id="btnEssencial" class="w-full py-4 bg-black text-white text-lg font-bold rounded-xl hover:bg-gray-900 shadow-lg transform transition-transform hover:-translate-y-1 hover:scale-105">
+    QUERO O ESSENCIAL
+</button>
+
+
+            <!-- Selos de Segurança -->
+            <div class="mt-6 flex items-center justify-center gap-4 text-gray-400 mb-4">
+                <div class="flex items-center gap-1 text-[10px] uppercase font-bold tracking-widest">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                    </svg>
+                    Compra Segura
+                </div>
+                <div class="flex items-center gap-1 text-[10px] uppercase font-bold tracking-widest">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+                    </svg>
+                    Acesso Imediato
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Card Premium -->
+<div class="relative max-w-[340px] w-full mx-auto overflow-visible rounded-3xl p-[3px]
+            bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500
+            shadow-2xl transform transition-transform hover:scale-110 hover:shadow-3xl">
+
+    <!-- Badge PREMIUM com glow -->
+    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white px-6 py-1 rounded-full text-xs font-black tracking-[0.2em] uppercase z-20 border-2 border-white shadow-lg whitespace-nowrap">
+        PREMIUM
+    </div>
+
+    <div class="bg-white rounded-[1.35rem] px-8 py-10 w-full relative">
+        <!-- Checkpoints Premium -->
+        <div class="plan-checkpoints flex flex-col gap-2 text-left">
+            <div class="checkpoint flex items-start gap-2 text-green-600 font-semibold">
+                <span class="icon mt-[2px]">✔️</span>
+                <span class="leading-snug">Acesso imediato ao Guia Energia Ativa</span>
+            </div>
+            <div class="checkpoint flex items-start gap-2 text-green-600 font-semibold">
+                <span class="icon mt-[2px]">✔️</span>
+                <span class="leading-snug">Conteúdo prático, rápido e funcional</span>
+            </div>
+            <div class="checkpoint flex items-start gap-2 text-green-600 font-semibold">
+                <span class="icon mt-[2px]">✔️</span>
+                <span class="leading-snug">Método focado em rotina, comportamento e bem-estar</span>
+            </div>
+            <div class="checkpoint flex items-start gap-2 text-green-600 font-semibold">
+                <span class="icon mt-[2px]">✔️</span>
+                <span class="leading-snug">Garantia incondicional de 7 dias</span>
+            </div>
+            <!-- Checkpoints de Bônus -->
+            <div class="checkpoint flex items-start gap-2 text-emerald-600 font-medium">
+                <span class="icon mt-[2px]">🎁</span>
+                <span class="leading-snug">Checklist Diário da Rotina Infantil Calmante</span>
+            </div>
+            <div class="checkpoint flex items-start gap-2 text-emerald-600 font-medium">
+                <span class="icon mt-[2px]">🎁</span>
+                <span class="leading-snug">Calendário Semanal de Atividades</span>
+            </div>
+            <div class="checkpoint flex items-start gap-2 text-emerald-600 font-medium">
+                <span class="icon mt-[2px]">🎁</span>
+                <span class="leading-snug">Desenhos Calmantes para Colorir</span>
+            </div>
+            <div class="checkpoint flex items-start gap-2 text-emerald-600 font-medium">
+                <span class="icon mt-[2px]">🎁</span>
+                <span class="leading-snug">Guia Alimentar para Apoiar Foco e Comportamento</span>
+            </div>
+        </div>
+
+        <!-- Preço -->
+        <span class="text-red-500 line-through text-lg font-semibold">Valor Original R$ 197,00</span>
+        <div class="mt-2 mb-8 flex flex-col items-center">
+            <span class="text-sm font-bold text-gray-900 mb-1">POR APENAS R$</span>
+            <span class="text-7xl font-black text-[#11d40b] leading-none">19,90</span>
+        </div>
+
+        <a href="https://pay.cakto.com.br/3cavs4f_809925" 
+   class="block w-full py-5 bg-[#11d40b] text-white text-xl font-bold rounded-xl shadow-lg transform transition-transform hover:-translate-y-1 hover:scale-110 hover:bg-indigo-700 text-center">
+    
+    QUERO O PREMIUM
+
+</a>
+
+        <!-- Selos de Segurança -->
+        <div class="mt-6 flex items-center justify-center gap-4 text-gray-400 mb-4">
+            <div class="flex items-center gap-1 text-[10px] uppercase font-bold tracking-widest">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                </svg>
+                Compra Segura
+            </div>
+            <div class="flex items-center gap-1 text-[10px] uppercase font-bold tracking-widest">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+                </svg>
+                Acesso Imediato
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    </section>
+
+    <!-- Sessão de Garantia -->
+    <section class="py-16 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col md:flex-row items-center gap-8" data-aos="fade-up">
+            <div class="shrink-0">
+                <div class="relative w-32 h-32 md:w-40 md:h-40 flex items-center justify-center">
+                    <!-- Medalha de Garantia SVG -->
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-xl">
+                        <path fill="#6366f1" d="M50 5L15 20v30c0 25 35 45 35 45s35-20 35-45V20L50 5z"/>
+                        <circle cx="50" cy="45" r="25" fill="#fff" opacity="0.2"/>
+                        <text x="50" y="55" font-family="Arial" font-weight="900" font-size="28" fill="white" text-anchor="middle">7</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="text-center md:text-left">
+                <h3 class="text-2xl font-extrabold text-gray-900 mb-2 uppercase tracking-tight">Risco Zero: Garantia de 7 Dias</h3>
+                <p class="text-gray-600 leading-relaxed max-w-2xl">
+                    Tenho tanta certeza de que o <span class="font-bold text-indigo-600">Guia Energia Ativa</span> trará a paz que você busca, que <span class="font-bold text-gray-900">assumo todo o risco</span>. Teste por 7 dias. Se não amar a transformação na rotina da sua casa, devolvo cada centavo do seu investimento. Sem burocracia, apenas um e-mail.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sessão de FAQ -->
+    <section class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-center mb-12 text-gray-900" data-aos="fade-up">Dúvidas Frequentes</h2>
+            
+            <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+                <!-- Pergunta 1 -->
+                <div class="faq-item bg-gray-50 rounded-2xl overflow-hidden border border-indigo-600/30">
+                    <input type="checkbox" id="faq-1" class="hidden">
+                    <label for="faq-1" class="flex items-center justify-between p-6 cursor-pointer hover:bg-indigo-50 transition-colors">
+                        <div class="w-5"></div>
+                        <span class="font-bold text-gray-800 text-center flex-1">Como receberei o material?</span>
+                        <svg class="w-5 h-5 text-indigo-600 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </label>
+                    <div class="faq-content px-6 bg-white border-t border-indigo-600/20 text-gray-600 leading-relaxed text-center">
+                        O acesso é 100% digital. Assim que o pagamento for confirmado, você receberá um e-mail com o link para baixar o guia em PDF e acessar todos os bônus imediatamente.
+                    </div>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="faq-item bg-gray-50 rounded-2xl overflow-hidden border border-indigo-600/30">
+                    <input type="checkbox" id="faq-2" class="hidden">
+                    <label for="faq-2" class="flex items-center justify-between p-6 cursor-pointer hover:bg-indigo-50 transition-colors">
+                        <div class="w-5"></div>
+                        <span class="font-bold text-gray-800 text-center flex-1">Serve para qual idade?</span>
+                        <svg class="w-5 h-5 text-indigo-600 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </label>
+                    <div class="faq-content px-6 bg-white border-t border-indigo-600/20 text-gray-600 leading-relaxed text-center">
+                        As atividades foram projetadas para crianças entre 3 e 10 anos de idade, podendo ser adaptadas conforme o desenvolvimento de cada uma.
+                    </div>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="faq-item bg-gray-50 rounded-2xl overflow-hidden border border-indigo-600/30">
+                    <input type="checkbox" id="faq-3" class="hidden">
+                    <label for="faq-3" class="flex items-center justify-between p-6 cursor-pointer hover:bg-indigo-50 transition-colors">
+                        <div class="w-5"></div>
+                        <span class="font-bold text-gray-800 text-center flex-1">Preciso comprar materiais caros?</span>
+                        <svg class="w-5 h-5 text-indigo-600 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </label>
+                    <div class="faq-content px-6 bg-white border-t border-indigo-600/20 text-gray-600 leading-relaxed text-center">
+                        Não! Priorizamos atividades que utilizam o peso do corpo ou objetos simples que você já tem em casa, como fita crepe, almofadas ou copos plásticos.
+                    </div>
+                </div>
+
+                <!-- Pergunta 4 -->
+                <div class="faq-item bg-gray-50 rounded-2xl overflow-hidden border border-indigo-600/30">
+                    <input type="checkbox" id="faq-4" class="hidden">
+                    <label for="faq-4" class="flex items-center justify-between p-6 cursor-pointer hover:bg-indigo-50 transition-colors">
+                        <div class="w-5"></div>
+                        <span class="font-bold text-gray-800 text-center flex-1">O acesso é vitalício?</span>
+                        <svg class="w-5 h-5 text-indigo-600 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </label>
+                    <div class="faq-content px-6 bg-white border-t border-indigo-600/20 text-gray-600 leading-relaxed text-center">
+                        Sim! Uma vez adquirido, o Guia Energia Ativa é seu para sempre. Pode baixar o ficheiro quantas vezes quiser e consultar em qualquer dispositivo.
+                    </div>
+                </div>
+
+                <!-- Pergunta 5 (Nova) -->
+                <div class="faq-item bg-gray-50 rounded-2xl overflow-hidden border border-indigo-600/30">
+                    <input type="checkbox" id="faq-5" class="hidden">
+                    <label for="faq-5" class="flex items-center justify-between p-6 cursor-pointer hover:bg-indigo-50 transition-colors">
+                        <div class="w-5"></div>
+                        <span class="font-bold text-gray-800 text-center flex-1">Serve para crianças com TDAH?</span>
+                        <svg class="w-5 h-5 text-indigo-600 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </label>
+                    <div class="faq-content px-6 bg-white border-t border-indigo-600/20 text-gray-600 leading-relaxed text-center">
+                        Sim, o material é excelente para crianças com TDAH, pois utiliza o movimento como ferramenta de regulação emocional e gasto de energia acumulada, auxiliando indiretamente na concentração.
+                    </div>
+                </div>
+
+                <!-- Pergunta 6 (Nova) -->
+                <div class="faq-item bg-gray-50 rounded-2xl overflow-hidden border border-indigo-600/30">
+                    <input type="checkbox" id="faq-6" class="hidden">
+                    <label for="faq-6" class="flex items-center justify-between p-6 cursor-pointer hover:bg-indigo-50 transition-colors">
+                        <div class="w-5"></div>
+                        <span class="font-bold text-gray-800 text-center flex-1">A criança pode fazer sozinha?</span>
+                        <svg class="w-5 h-5 text-indigo-600 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </label>
+                    <div class="faq-content px-6 bg-white border-t border-indigo-600/20 text-gray-600 leading-relaxed text-center">
+                        Embora algumas atividades permitam autonomia, recomendamos sempre a supervisão de um adulto para garantir a segurança e fortalecer o vínculo afetivo entre pais e filhos durante as brincadeiras.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão de Compra Adicional -->
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <a href="#checkout" class="inline-block px-10 py-5 bg-[#11d40b] text-white text-xl font-black rounded-2xl hover:bg-indigo-700 transition-all shadow-xl transform hover:-translate-y-1 active:scale-95 uppercase tracking-wide animate-pulse-custom">
+                    Sim! Quero Garantir meu Guia agora
+                </a>
+                
+                <!-- Aviso Legal -->
+                <p class="mt-8 text-[11px] text-gray-500 max-w-2xl mx-auto leading-relaxed px-4 text-center">
+                    O Guia Energia Ativa não substitui acompanhamento médico, psicológico ou o uso de medicamentos prescritos por profissionais da saúde. Este material foi desenvolvido como um recurso complementar, com orientações práticas, rápidas e funcionais, que auxiliam no manejo diário dos desafios relacionados à agitação e ao comportamento infantil. Para diagnósticos, tratamentos clínicos ou uso de medicação, procure sempre um profissional habilitado.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">Energia Ativa</span>
+            <p class="mt-10 text-gray-600 text-xs">© 2024 Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+
+        // Lógica de Notificações Push
+        const names = ["Ana Silva", "Carlos Oliveira", "Beatriz Santos", "Rodrigo Lima", "Fernanda Souza"];
+        const locations = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG"];
+        function getInitials(name) { return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2); }
+        function showNotification() {
+            const notification = document.getElementById('sales-notification');
+            if(!notification) return;
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            document.getElementById('buyer-name').innerText = randomName;
+            document.getElementById('buyer-location').innerText = locations[Math.floor(Math.random() * locations.length)];
+            document.getElementById('buyer-initials').innerText = getInitials(randomName);
+            notification.classList.add('show');
+            setTimeout(() => { hideNotification(); }, 6000);
+        }
+        function hideNotification() { 
+            const notification = document.getElementById('sales-notification');
+            if(notification) notification.classList.remove('show'); 
+        }
+        setInterval(showNotification, 30000);
+        setTimeout(showNotification, 5000);
+
+        const apiKey = ""; 
+        async function generateHeroImage() {
+            const prompt = "A high-quality photo of a happy mother sitting with her young child on a clean living room floor, smiling while teaching a simple educational activity. Soft natural lighting.";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    body: JSON.stringify({ instances: { prompt }, parameters: { sampleCount: 1 } })
+                });
+                const result = await response.json();
+                if (result.predictions && result.predictions[0]) {
+                    const imgElement = document.getElementById('dynamic-hero-img');
+                    const spinner = document.getElementById('loading-spinner');
+                    imgElement.src = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    imgElement.classList.remove('hidden');
+                    spinner.classList.add('hidden');
+                }
+            } catch (error) {
+                console.error("Erro ao gerar imagem:", error);
+            }
+        }
+
+        window.onload = generateHeroImage;
+    </script>
+
+</body><!-- GRID DE CARDS (já existente) -->
+<div class="flex flex-col md:flex-row justify-center items-start gap-12 max-w-5xl mx-auto mt-10">
+    <!-- Card Essencial e Premium aqui -->
+</div>
+
+<!-- POPUP DE DESCONTO DO PREMIUM -->
+<div id="popupPremium" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden animate-fadeIn">
+
+  <div class="bg-white rounded-3xl p-8 max-w-lg w-full relative shadow-2xl animate-popup scale-95">
+
+    <!-- Badge de oferta -->
+    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-sm font-bold px-4 py-1 rounded-full shadow-lg animate-pulse">
+      Oferta Exclusiva
+    </div>
+
+    <!-- Botão de fechar -->
+    <button id="closePopup" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 text-2xl font-bold transition-transform hover:rotate-90">
+      &times;
+    </button>
+
+    <!-- Conteúdo -->
+    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-600 text-center mb-4">
+      Oferta Especial: Premium com Desconto!
+    </h2>
+
+    <p class="text-gray-700 text-center mb-6 leading-relaxed">
+      Você ganhou a oportunidade de levar o 
+      <strong>Plano Premium</strong> por apenas 
+      <span class="font-bold text-indigo-600 text-xl">R$ 14,90</span>!  
+      Aproveite e desbloqueie todos os benefícios completos para seu filho.
+    </p>
+
+    <!-- Botão Premium -->
+    <button 
+        onclick="location.href='https://pay.cakto.com.br/77sakww'" 
+        class="w-full py-4 mb-3 bg-[#11d40b] text-white text-lg font-bold rounded-xl shadow-xl transition-all transform hover:scale-105 hover:bg-indigo-700 hover:shadow-indigo-300/50">
+        QUERO APROVEITAR O DESCONTO
+    </button>
+
+    <!-- Botão Essencial -->
+    <button 
+        id="btnEssencial"
+        onclick="location.href='https://pay.cakto.com.br/wfsgt94_809847'" 
+        class="w-full py-4 bg-black text-white text-lg font-bold rounded-xl shadow-lg transition-all transform hover:scale-105 hover:bg-gray-900">
+        QUERO O ESSENCIAL
+    </button>
+
+  </div>
+</div>
+</div>
+
+<script>
+  const btnEssencial = document.getElementById('btnEssencial');
+  const popup = document.getElementById('popupPremium');
+  const closeBtn = document.getElementById('closePopup');
+
+  btnEssencial.addEventListener('click', function(event) {
+    event.preventDefault();
+    popup.classList.remove('hidden');
+  });
+
+  closeBtn.addEventListener('click', function() {
+    popup.classList.add('hidden');
+  });
+
+  popup.addEventListener('click', function(e) {
+    if(e.target === popup) {
+      popup.classList.add('hidden');
+    }
+  });
+</script>
+
+<style>
+    
+/* Fade do fundo */
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+.animate-fadeIn{
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Animação do card */
+@keyframes popup {
+  0% {
+    opacity:0;
+    transform: scale(0.8) translateY(30px);
+  }
+  100% {
+    opacity:1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-popup{
+  animation: popup 0.5s ease forwards;
+}
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn { animation: fadeIn 0.4s ease-out; }
+</style>
+
+
+</html>
